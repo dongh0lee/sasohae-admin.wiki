@@ -1,1 +1,10 @@
-Welcome to the sasohae-admin wiki!
+## 팀원소개
+프론트엔드
+
+백엔드
+
+## Back-End 기술스택
+
+
+## 프로젝트 구조
+
