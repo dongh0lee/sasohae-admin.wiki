@@ -1,0 +1,16 @@
+<h1><a href="">Home</a></h1>
+<h1>💻 PROJECT</h1>
+ <ul>
+  <li><a href="">Tech</li>
+  <li><a href="">Schedule</li>
+  <li><a href="">Rules</li>
+ </ul>
+<h1>🛠 Trouble Shooting</h1>
+ <ul>
+  <li><a href="">Trouble Shooting</li>
+ </ul>
+<h1>📚 Documents</h1>
+ <ul>
+  <li><a href="">Appendix</li>
+  <li><a href="">References</li>
+ </ul>
