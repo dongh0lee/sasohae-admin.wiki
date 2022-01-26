@@ -1,7 +1,7 @@
 <h1><a href="">Home</a></h1>
 <h1>💻 PROJECT</h1>
  <ul>
-  <li><a href="">Tech</li>
+  <li><a href="https://github.com/TnIoP/sasohae-admin/wiki/Tech">Tech</li>
   <li><a href="">Schedule</li>
   <li><a href="">Rules</li>
  </ul>
