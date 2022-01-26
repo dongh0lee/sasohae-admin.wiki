@@ -2,7 +2,7 @@
 <h1>💻 PROJECT</h1>
  <ul>
   <li><a href="https://github.com/TnIoP/sasohae-admin/wiki/Tech">Tech</li>
-  <li><a href="">Schedule</li>
+  <li><a href="https://github.com/TnIoP/sasohae-admin/wiki/Schedule">Schedule</li>
   <li><a href="">Rules</li>
  </ul>
 <h1>🛠 Trouble Shooting</h1>
