@@ -10,14 +10,6 @@
 <br>
 
 ## 🎨Back-End 기술스택
-|이름|설명|
-|:---:|:---:|
-|AWS EC2|Server|
-|Node.js|Javascript Runtime|
-|Express|Web Framework|
-|Atlas (MongoDB)|Database|
-|Jenkins|CI/CD|
-<br>
 <p align="center">
 <img width="800" src="https://user-images.githubusercontent.com/62778563/151225104-8af00b13-2a61-4dc8-bb90-d03dfe400ba8.png"> <br>
 </p>
