@@ -1,7 +1,8 @@
 사용한 주요 기술들과 선택의 이유들을 정리하였습니다.
 
+
 ## Express 
-<img width="300" src="https://user-images.githubusercontent.com/62778563/151209029-b967f7f2-1e3f-4d2a-b63b-39d544aae10d.png">
+<img width="300" src="https://user-images.githubusercontent.com/62778563/151209029-b967f7f2-1e3f-4d2a-b63b-39d544aae10d.png"> <br>
 
 Express는 웹 및 모바일 애플리케이션을 위한 강력한 기능을 제공하는 유연한 Node.js 웹 애플리케이션 프레임워크이다.
 사실상 Node.js의 표준 웹서버 프레임워크로 불릴 만큼 많은 곳에서 사용하고 있다.
@@ -12,7 +13,7 @@ Express와 더불어 사용되고 있는 웹 프레임워크로 중 대표적으
 <br>
 
 ## MongoDB 
-<img width=300 src="https://user-images.githubusercontent.com/62778563/151210153-aef5b77e-5173-49e1-a0ca-28482e0947af.png">
+<img width=300 src="https://user-images.githubusercontent.com/62778563/151210153-aef5b77e-5173-49e1-a0ca-28482e0947af.png"> <br>
 
 MongoDB 인스턴스 구조는 사전에 정의되지 않고, 저장되는 데이터에 적합하도록 유연하게 변형된다. <br>
 우리 서비스의 메인 기능은 '추천'인데, 추천이라는 것은 기존에 쌓여있는 빅데이터를 기반으로 한다. 그러나 우리는 로그인이 없기 때문에 특정 유저에 대해 커스텀 한 추천 결과를 제공하기 어려웠다.
@@ -25,9 +26,27 @@ MongoDB 인스턴스 구조는 사전에 정의되지 않고, 저장되는 데�
 <br>
 
 ## MongoDB Atlas
+<img width=300 src="https://user-images.githubusercontent.com/62778563/151211990-3c98f9df-987a-4dad-9a46-83c181ad3a01.png"> <br>
 
+본 프로젝트를 진행하는 과정에서 서버의 MongoDB에 접속이 불가능했던 이슈가 있었다. 자세한 이슈는 트러블슈팅 페이지를 통해 확인할 수 있다. <br>
+위에 언급한 이슈가 MongoDB Atlas를 접하게 된 계기이다. MongoDB 설계의 핵심은 확장성과 분산 배포인데, 이를 위해 MongoDB Atlas에서 멀티클라우드 데이터베이스 클러스트링 솔루션을 제공한다. <br><br>
+Atlas로 DB를 옮기며, 기존에 EC2 서버에 함께 있었을 때보다 DB에 대한 안정성이 높아졌다. 또한, 모니터링을 함께 할 수 있어서 관리가 편했을 뿐만 아니라 개발에 집중할 수 있었다.
+
+<br>
 
 ## Passport
+<img width=100 src="https://user-images.githubusercontent.com/62778563/151212745-0173e754-2265-4f1c-b0c8-d058985584c2.png"> <br>
 
+관리자 페이지를 만들며, 기존 서비스에는 존재하지 않던 로그인 기능을 구현 하기로 했다. 회원가입과 로그인 기능은 직접 구현 할 수도 있었다. 하지만 세션과 쿠키 처리 등 복잡한 작업이 많고, 추후 확장성을 고려하여 Passport.js라는 기술을 도입해보기로 하였다. 또한 범용화된 라이브러리이기에 참고할만한 정보가 많다는 점도 기술선택의 이유로 작용하였다. <br><br>
+Passport.js는 Node.js Express의 미들웨어이며 앞서 언급한 로그인/로그아웃/접근제한과 같은 인증 기능을 제공한다. 또한 페이스북, 구글, 네이버, 카카오와 같은 기업의 사용자 정보를 이용해서 사용자에게 인증기능을 이용 할 수 있게 한다. 이점이 매력적인 부분으로 작용한 점인데, 관리자 페이지라는 점을 고려하여 우선적으로 local strategy를 구현하였지만 필요에 따라 다른 strategy(전략)을 이용하여 확장성을 높일 수 있다. (passport.js는 인증기능을 strategy(전략)을 통해 수행한다.)
+
+<br>
 
 ## Jenkins
+<img width=100 src="https://user-images.githubusercontent.com/62778563/151213059-9307642f-a648-45e8-9610-9d278e4c0468.png"> <br>
+
+보통의 개발과정은 다수의 개발자가 참여하고, 또 많은 작업물들이 공통 저장소(예를들면 Github)에 빈번히 업로드 된다. 이때 “push → 빌드 → 전송 → 배포”의 과정이 빈번하게 수행되는데, CI(continuous integration)/CD(continuous delivery) 툴을 사용하면 이러한 반복작업의 불편함으로부터 해방 될 수 있다. 
+우선적으로 CI/CD의 툴의 적용을 고민한 이유는 바로 이런 반복작업으로부터의 해방이었다. 빈번하게 일어나는 반복작업 중에 실수가 발생 할 수 있고, 이러한 반복작업으로부터 해방된다면 그시간을 다른부분에 좀 더 효율적으로 쏟을 수 있다는 생각이었다. <br><br>
+이때 젠킨스와 github action을 고민하였는데, 젠킨스가 현업에서 github action에 비하여 상대적으로 더 많이 사용된다는 조언을 토대로 Backend 배포에 Jenkins를 적용하기로 결정 했다. Jenkins란 앞서 말한 지속적통합(CI)과 지속적배포(CD) 서비스를 제공하는 툴이다. Jenkins 적용시 이슈가 발생하여 적용하는데 어려움을 겪었다. 이 점은 troubleshooting부분에서 좀 더 자세하게 다루겠다!
+
+<br>
