@@ -22,21 +22,21 @@ MongoDB 설계의 핵심은 확장성과 분산 배포인데, 이를 위해 Mong
 이를 해결하기 위해 Front에서는 formData 중 배열로 들어가야 하는 부분을 JSON.stringify를 통해 String으로 변환하였다.
 Server에서는 JSON.stringify 처리된 부분을 JSON.parse를 통해 다시 배열로 변환하여 해결하였다.
 
-1) Array Type의 Schema
+자료 1) Array Type의 Schema
 <p align="center">
 <img width="200" src="https://user-images.githubusercontent.com/62778563/151319198-86dca9f4-0d42-4f40-988a-96a61295f16e.png">  
 </p>
 
 <br>
 
-2) Front에서의 타입변환 처리
+자료 2) Front에서의 타입변환 처리
 
 <p align="center">
 <img width="400" src="https://user-images.githubusercontent.com/62778563/151319200-41c33384-10dd-4247-8297-88e7257c38e7.png"> 
 </p>
 <br>
 
-3) Server에서의 타입변환 처리
+자료 3) Server에서의 타입변환 처리
 <p align="center">
 <img width="400" src="https://user-images.githubusercontent.com/62778563/151319193-1f65bea3-b45e-4278-a7f4-7c8cbe8203c9.png"> 
 </p>
@@ -48,14 +48,14 @@ Server에서는 JSON.stringify 처리된 부분을 JSON.parse를 통해 다시 �
 
 처음에 jenkins 설정을 세팅하고 빌드를 했는데, jenkins 서버 ec2 터미널이 멈추고, 아무것도 되지 않았다. 이유를 찾지 못하고 뭔가 잘못했을까 싶어 인스턴스 종료 후 설치부터 설정까지 다시하기를 계속 반복하다가 우연히 aws의 인스턴스 모니터링 cpu 사용량을 보게 되었는데 90%이상인 것을 확인 할 수 있었다.
 
-자료1) EC2 cpu 사용률
+자료 1) EC2 cpu 사용률
 <p align="center">
 <img src="https://user-images.githubusercontent.com/86252835/151306180-2e003117-a189-4101-b5b6-8c8e79b4e86a.png"> <br>
 </p>
 
 이유는 메모리 부족이었다. Jenkins를 설정한 서버는 EC2 프리티어 서버라서 제공되는 사양 중 램이 1GB인데, 가용메모리가 부족하여 생긴 문제였다.
 
-자료2) EC2 프리티어 사양
+자료 2) EC2 프리티어 사양
 <p align="center">
 <img src="https://user-images.githubusercontent.com/86252835/151306291-61b333e6-00c9-40c4-bce0-5b98b15d2349.JPG"> <br>
 </p>
@@ -67,7 +67,7 @@ Server에서는 JSON.stringify 처리된 부분을 JSON.parse를 통해 다시 �
 
 적용시 유의할 점은 SWAP 공간은 무한정 설정할 수 있는 것이 아니라, RAM 용량의 2배 정도여야 하며 최소 32MB 이상, 최대 2048MB를 넘으면 안 된다는 것이다. 
 
-자료3) 스왑공간 설정 (aws 권장 swap 공간 참조)
+자료 3) 스왑공간 설정 (aws 권장 swap 공간 참조)
 <p align="center">
 <img src="https://user-images.githubusercontent.com/86252835/151306443-7d85ad51-6908-41d9-888e-50a0ee7a4bdd.JPG"> <br>
 </p>
