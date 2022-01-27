@@ -28,7 +28,7 @@ SheetJS 라이브러리를 사용하였으며, 해당 라이브러리를 사용�
 
 자료 1) 블라인드 기능의 동작 방식
 <p align="center">
-<img width="600" src="https://user-images.githubusercontent.com/62778563/151323997-f1083eb8-dba5-4d6c-9b35-7082bf778031.png">  
+<img width="700" src="https://user-images.githubusercontent.com/62778563/151323997-f1083eb8-dba5-4d6c-9b35-7082bf778031.png">  
 </p>
 
 
@@ -45,14 +45,14 @@ SheetJS 라이브러리를 사용하였으며, 해당 라이브러리를 사용�
 <br>
 자료 1) guest 접속 시 관리자 카테고리 및 생성,수정,삭제 기능 접근 불가 (리스트 조회만 가능)
 <p align="center">
-<img width="600" src="https://user-images.githubusercontent.com/62778563/151329497-7fd78a75-293a-41b6-ab03-4099aa33ee92.png">  
+<img width="700" src="https://user-images.githubusercontent.com/62778563/151329497-7fd78a75-293a-41b6-ab03-4099aa33ee92.png">  
 </p>
 
 <br>
 
 자료 2) admin 접속 시 관리자 카테고리 및 생성,수정,삭제 기능 접근 가능
 <p align="center">
-<img width="600" src="https://user-images.githubusercontent.com/62778563/151329632-8469f38f-df58-47ae-b741-be918e19f227.png">  
+<img width="700" src="https://user-images.githubusercontent.com/62778563/151329632-8469f38f-df58-47ae-b741-be918e19f227.png">  
 </p>
 
 
