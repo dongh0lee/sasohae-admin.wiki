@@ -3,7 +3,7 @@
 
 ## 1) 데이터의 시각화와 백업을 위한 라이브러리 사용
 <p align="center">
-<img width="400" src="https://user-images.githubusercontent.com/62778563/151324414-55f2804a-b66c-45de-99b9-cc35d787c332.png"> <br>
+<img width="600" src="https://user-images.githubusercontent.com/62778563/151324414-55f2804a-b66c-45de-99b9-cc35d787c332.png"> <br>
 </p>
 
 관리자 서비스에서 제일 중요하게 생각했던 부분은 '어떻게 하면 데이터를 효율적으로 관리할까?'였다.
