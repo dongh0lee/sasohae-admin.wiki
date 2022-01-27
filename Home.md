@@ -1,8 +1,8 @@
 ## 📌팀원소개
-### 프론트엔드
+프론트엔드
 * 이승규: https://github.com/dltmdrbtjd
 
-### 백엔드
+백엔드
 * 이동호: https://github.com/TnIoP
 * 배은지: https://github.com/apple3355
 * 이성진: https://github.com/Johnberman-J
